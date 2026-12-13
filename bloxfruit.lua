@@ -76,7 +76,7 @@ task.spawn(function()
 	local ok, name = pcall(function()
 		return identifyexecutor and identifyexecutor() or "unknown"
 	end)
-	print("[QHuyHubFix] executor:", ok and name or "unknown", "| thieu ham:", #miss > 0 and table.concat(miss, ", ") or "khong")
+	print("[izHubFix] executor:", ok and name or "unknown", "| thieu ham:", #miss > 0 and table.concat(miss, ", ") or "khong")
 end)
 local function uiStub()
 	return setmetatable({}, {
@@ -107,7 +107,7 @@ local function guardUI(obj, label)
 						last = val
 						local ok, err = pcall(cb, val, ...)
 						if not ok then
-							warn("[QHuyHubFix] toggle callback error:", err)
+							warn("[izHubFix] toggle callback error:", err)
 						end
 						if was == true and val == false and getgenv().__OnToggleOff then
 							getgenv().__OnToggleOff()
@@ -120,7 +120,7 @@ local function guardUI(obj, label)
 					res = table.pack(pcall(v, unpack(args, 1, args.n)))
 				end
 				if not res[1] then
-					warn(("[QHuyHubFix] %s.%s failed: %s"):format(label, tostring(k), tostring(res[2])))
+					warn(("[izHubFix] %s.%s failed: %s"):format(label, tostring(k), tostring(res[2])))
 					return uiStub()
 				end
 				return guardUI(res[2], label .. "." .. tostring(k)), unpack(res, 3, res.n)
@@ -449,7 +449,7 @@ getgenv().TopiTranslator = (function()
 	local HttpService = game:GetService("HttpService")
 	local CoreGui = game:GetService("CoreGui")
 
-	local BASE = "https://raw.githubusercontent.com/quanghuy221/qhuydichhub/refs/heads/main/"
+	local BASE = "https://raw.githubusercontent.com/quanghuy221/izdichhub/refs/heads/main/"
 	local CACHE_DIR = "Banana Cat Hub/lang"
 	local GUI_NAMES = { "Nousigi Hub GUI", "Nousigi Hub Notification" }
 
@@ -33450,5 +33450,5 @@ end
 
 
 
-	print("[izHubHubFix] Auto Farm Level v5 Loaded!")
+	print("[izHubFix] Auto Farm Level v5 Loaded!")
 end)()

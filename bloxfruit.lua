@@ -746,6 +746,16 @@ end)()
 local A =
 	loadstring(game:HttpGet("https://raw.githubusercontent.com/Okaio189/izHub/refs/heads/main/izuibf.lua"))()
 Main = guardUI(A.CreateMain({ Title = "Blox Fruit", Desc = " -  Blox Fruits " }), "Main")
+task.spawn(function()
+    task.wait(7)
+    for _, v in ipairs(game:GetService("CoreGui"):GetDescendants()) do
+        if v:IsA("TextLabel") or v:IsA("TextButton") then
+            if string.find(v.Text, "QHuy") then
+                v.Text = string.gsub(v.Text, "QHuy", "izHub")
+            end
+        end
+    end
+end)
 PageShop = Main.CreatePage({ Page_Name = "Shop", Page_Title = "Shop" })
 getgenv().Options = A.Options
 SectionShopMisc = PageShop.CreateSection("Misc Shop")

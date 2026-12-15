@@ -1,5 +1,5 @@
 local xpcallSuccess, xpcallErr = xpcall(function()
-local CORRECT_KEY = "hrp.CFrametarget.CFramepart.Namehrp.CFramehrp.CFrametarget.CFramepart.Name"
+local CORRECT_KEY = "NGOCHAIPHINHIEU"
 local KEY_FILE = "forsaken_plus_key.txt"
 local gethui = gethui or function() return game:GetService("CoreGui") end
 local safeContainer

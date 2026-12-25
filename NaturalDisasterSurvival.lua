@@ -1,5 +1,3 @@
--- izHub | Twilight Theme
-
 local started, problem = xpcall(function()
     if game.PlaceId ~= 189707 then
         warn('[izHub] this script is for natural disaster survival (189707).')

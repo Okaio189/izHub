@@ -1493,6 +1493,19 @@ MinBtn.MouseButton1Click:Connect(function()
     MinBtn.Text = isMinimized and "+" or "-"
 end)
 
+-- Hide / Show UI with Left Ctrl
+local uiVisible = true
+track(UIS.InputBegan:Connect(function(input, gameProcessed)
+    if gameProcessed then return end
+    if UIS:GetFocusedTextBox() then return end
+
+    if input.UserInputType == Enum.UserInputType.Keyboard
+        and input.KeyCode == Enum.KeyCode.LeftControl then
+        uiVisible = not uiVisible
+        Main.Visible = uiVisible
+    end
+end))
+
 -- Close
 CloseBtn.MouseButton1Click:Connect(function()
     Alive = false
